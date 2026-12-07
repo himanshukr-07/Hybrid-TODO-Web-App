@@ -1,0 +1,16 @@
+# Python virtual environments & cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.db
+
+# Node.js dependencies
+node_modules/
+auth-node/node_modules/
+
+# Environment variables & secrets
+.env
+.env.*
+auth-node/.env
