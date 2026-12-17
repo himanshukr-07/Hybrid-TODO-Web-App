@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %} Update Todo - My ToDo {% endblock title %}
+
+{% block body %}
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      
+      <div class="card shadow">
+        <div class="card-header bg-warning text-dark">
+          <h4 class="mb-0">Update Todo</h4>
+        </div>
+        
+        <div class="card-body">
+          <form action="/update/{{ todo.Sno }}" method="POST">
+            <div class="mb-3">
+              <label for="title" class="form-label">Todo Title</label>
+              <input type="text" class="form-control" name="title" id="title" value="{{ todo.title }}" required>
+            </div>
+            
+            <div class="mb-3">
+              <label for="desc" class="form-label">Todo Description</label>
+              <input type="text" class="form-control" name="desc" id="desc" value="{{ todo.desc }}" required>
+            </div>
+            
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+               <a href="/" class="btn btn-secondary me-md-2">Cancel</a>
+               <button type="submit" class="btn btn-primary">Update</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock body %}

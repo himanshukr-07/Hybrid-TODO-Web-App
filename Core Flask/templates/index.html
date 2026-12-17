@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %} Home - My ToDo {% endblock title %}
+
+{% block body %}
+<div class="container my-4">
+  
+  <div class="card shadow-sm mb-5">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">Add a New Todo</h5>
+    </div>
+    <div class="card-body">
+      <form action="/" method="POST">
+        <div class="mb-3">
+          <label for="title" class="form-label">Todo Title</label>
+          <input type="text" class="form-control" name="title" id="title" placeholder="Enter title" required>
+        </div>
+        <div class="mb-3">
+          <label for="desc" class="form-label">Todo Description</label>
+          <input type="text" class="form-control" name="desc" id="desc" placeholder="Enter description" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <h2>Your Todos</h2>
+  
+  {% if todo_list|length == 0 %}
+    <div class="alert alert-info" role="alert">
+      No Todos found. Add your first task above!
+    </div>
+  {% else %}
+    <div class="table-responsive">
+      <table class="table table-striped table-hover table-bordered align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th scope="col" style="width: 5%;">SNo</th>
+            <th scope="col" style="width: 20%;">Title</th>
+            <th scope="col" style="width: 35%;">Description</th>
+            <th scope="col" style="width: 20%;">Time</th>
+            <th scope="col" style="width: 20%;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for todo in todo_list %}
+          <tr>
+            <th scope="row">{{ loop.index }}</th>
+            <td>{{ todo.title }}</td>
+            <td>{{ todo.desc }}</td>
+            <td>{{ todo.date_created }}</td> <td>
+              <a href="/update/{{ todo.Sno }}" class="btn btn-sm btn-outline-dark mx-1">Update</a>
+              <a href="/delete/{{ todo.Sno }}" class="btn btn-sm btn-outline-danger mx-1">Delete</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+  
+</div>
+{% endblock body %}

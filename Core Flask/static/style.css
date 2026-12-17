@@ -1,0 +1,11 @@
+ /* .app-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 90vw;
+ } */
+.header-content{
+    display: flex;
+    justify-content: space-between;
+    padding: 0 2rem;
+}
